@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开窗内容源</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;max-width:560px;margin:0 auto;padding:48px 20px;color:light-dark(#1a1a1a,#eee);background:light-dark(#fafafa,#111)}
+h1{font-size:26px;margin:0 0 8px}p{color:light-dark(#555,#aaa)}
+a.b{display:inline-block;margin:16px 0;padding:12px 22px;border-radius:24px;background:#ff3b30;color:#fff;text-decoration:none;font-weight:600}
+code{display:block;padding:10px 12px;border-radius:10px;background:light-dark(#eee,#222);word-break:break-all;font-size:15px}
+small{color:light-dark(#888,#777)}
+</style>
+</head>
+<body>
+<h1 id="n">开窗内容源</h1>
+<p>这里是一份每天由 AI 自动更新的内容。在开窗里订阅它就能看。</p>
+<a class="b" id="go" href="https://pilecarrot.github.io/kaichuang/">在开窗里订阅</a>
+<p>或者打开开窗，在「我的 → 内容来源」里粘贴这个网址：</p>
+<code id="u"></code>
+<p><small id="s"></small></p>
+<script>
+const root=location.href.split(/[?#]/)[0].replace(/index\.html$/,'');
+document.getElementById('u').textContent=root;
+document.getElementById('go').href='https://pilecarrot.github.io/kaichuang/?add='+encodeURIComponent(root);
+fetch('feed.json').then(r=>r.json()).then(m=>{if(m.name){document.getElementById('n').textContent=m.name;document.title=m.name}}).catch(()=>{});
+fetch('data/brief.json',{cache:'no-store'}).then(r=>r.json()).then(b=>{const s=String(b.id);document.getElementById('s').textContent='最近一次更新：'+(+s.slice(4,6))+' 月 '+(+s.slice(6,8))+' 日 · '+b.title}).catch(()=>{});
+</script>
+</body>
+</html>

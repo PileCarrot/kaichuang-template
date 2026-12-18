@@ -1,0 +1,6 @@
+{
+  "kaichuang": 1,
+  "name": "我的开窗",
+  "items": "data/items.json",
+  "brief": "data/brief.json"
+}
